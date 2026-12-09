@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#40582b">
+  <title>11 moves, one cheese | Mouse Maze Run</title>
+  <meta name="description" content="One mouse, one piece of cheese and 11 moves. Which way would you go? Play the free Mouse Maze Run challenge in your browser.">
+  <meta property="og:title" content="11 moves, one cheese | Mouse Maze Run">
+  <meta property="og:description" content="Swipe up for A or right for B. Can you reach the cheese?">
+  <meta property="og:url" content="https://barnungames.github.io/11-moves/">
+  <link rel="icon" href="art/cheese.webp">
+  <link rel="stylesheet" href="challenge.css">
+  <script defer src="metrics.js"></script>
+  <script defer src="challenge.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1><img class="logo" src="art/logo.webp" alt="Mouse Maze Run"></h1>
+      <section class="hud" aria-label="Game status">
+        <div class="stat"><span>Level <b>2</b></span></div>
+        <div class="stat"><small class="caps">Objectives</small><span class="objective"><img src="art/cheese.webp" alt="Cheese"><b id="objective">1</b></span></div>
+        <div class="stat moves"><strong id="remaining">11</strong><small id="movesLabel">Moves</small></div>
+      </section>
+    </header>
+    <section class="play" aria-label="Maze challenge">
+      <div id="surface" aria-describedby="hint">
+        <div class="arena">
+          <div id="board" role="img" aria-label="Maze. The mouse starts at the fork. The cheese is near the top.">
+            <img class="board-art" src="art/level-two.webp" alt="" draggable="false">
+            <img id="cheese" src="art/cheese.webp" alt="" draggable="false">
+            <span id="markerA" class="marker">A</span><span id="markerB" class="marker">B</span>
+            <div id="mouse">
+              <div class="sprite" data-facing="down"></div>
+              <div id="dance" hidden><img id="poses" src="art/mouse-dance.webp" alt="" draggable="false"></div>
+              <div id="sleep" hidden>
+                <div id="sleepPose"><img id="sleepFrames" src="art/mouse-sleep.webp" alt="" draggable="false"></div>
+                <svg id="sleepSigns" aria-hidden="true" viewBox="0 0 100 100">
+                  <text x="71" y="-7" font-size="32">Z</text>
+                  <text x="94" y="-33" font-size="27">Z</text>
+                  <text x="117" y="-59" font-size="21">Z</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div id="endCard" hidden>
+            <img class="free-sign" src="art/free-to-play.webp" alt="Free to play" draggable="false">
+            <button type="button" id="retry" hidden>Try again</button>
+            <a id="install" href="https://barnungames.github.io/mouse-maze-run/">Click to download</a>
+          </div>
+        </div>
+        <div class="feedback">
+          <div class="guide" id="guide">
+            <div class="gesture" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18 M9 6l3-3 3 3 M9 18l3 3 3-3 M6 9l-3 3 3 3 M18 9l3 3-3 3"/></svg></div>
+            <div><h2>Swipe to move</h2><p id="hint">Swipe up for A or right for B.</p>
+              <p class="desktop-hint">On a computer, drag with your mouse.</p></div>
+          </div>
+          <div id="result" class="guide result" hidden>
+            <h2 id="outcome"></h2>
+          </div>
+        </div>
+      </div>
+      <button id="restart" type="button"><span aria-hidden="true">↻</span> Restart</button>
+      <p id="announce" class="sr" role="status"></p>
+    </section>
+    <audio id="victory" src="art/victory.wav" preload="auto"></audio>
+    <audio id="defeat" src="art/defeat.wav" preload="auto"></audio>
+  </main>
+</body>
+</html>
