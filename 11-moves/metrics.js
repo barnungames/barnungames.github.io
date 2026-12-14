@@ -7,8 +7,13 @@ window.recordChallengeEvent = (() => {
   }
   const endpoint = "https://eeorbywzsrxtecfiykgg.supabase.co/rest/v1/rpc/record_eleven_moves";
   const publishableKey = "sb_publishable_qHXf4XTL8g_BsRj13o1DKQ_821if61H";
-  const storageKey = "barnun.11moves.visit.v1";
-  const actions = ["play", "retry", "download"];
+  const query = new URLSearchParams(location.search);
+  const isRedditComment = query.get("utm_source") === "reddit" &&
+    query.get("utm_medium") === "community" && query.get("utm_campaign") === "11_moves" &&
+    query.get("utm_content") === "mobilegaming";
+  const source = isRedditComment ? "reddit_mobilegaming" : "other";
+  const storageKey = "barnun.11moves.visit.v2." + source;
+  const actions = ["open", "play", "retry", "download"];
   const inFlight = new Set();
   let state = null;
   try {
@@ -28,7 +33,7 @@ window.recordChallengeEvent = (() => {
       const response = await fetch(endpoint, {
         method:"POST", keepalive:true, credentials:"omit", referrerPolicy:"no-referrer",
         headers:{"Content-Type":"application/json", apikey:publishableKey},
-        body:JSON.stringify({p_visit:state.visit, p_action:action})
+        body:JSON.stringify({p_visit:state.visit, p_action:source + ":" + action})
       });
       if (response.ok) {
         state.pending = state.pending.filter(item => item !== action);
@@ -43,9 +48,7 @@ window.recordChallengeEvent = (() => {
     if (state) for (const action of state.pending) if (actions.includes(action)) void send(action);
   }
 
-  window.addEventListener("online", flush);
-  window.addEventListener("pageshow", flush);
-  return action => {
+  function record(action) {
     if (!actions.includes(action) || !globalThis.crypto?.randomUUID) return;
     if (!state) state = {visit:crypto.randomUUID(), pending:[], sent:[]};
     if (!state.pending.includes(action) && !state.sent.includes(action)) {
@@ -53,5 +56,14 @@ window.recordChallengeEvent = (() => {
       persist();
     }
     flush();
-  };
+  }
+
+  function recordVisibleOpen() {
+    if (document.visibilityState === "visible") record("open");
+  }
+  window.addEventListener("online", flush);
+  window.addEventListener("pageshow", recordVisibleOpen);
+  document.addEventListener("visibilitychange", recordVisibleOpen);
+  recordVisibleOpen();
+  return record;
 })();
